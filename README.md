@@ -6,13 +6,13 @@
 
 *The Art of Coding That Spins Ariadne's Thread*
 
-**Manuscript v1.0.0 (under peer review) | Rulebook v1.5.2**
+**Manuscript v1.0.0 (under peer review) | Rulebook v1.6.1**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **[Read the full manuscript (PDF)](TRACE_v1.0.0.pdf)** · **[Read the TRACE Rulebook (Markdown)](TRACE_Rulebook.md)**
 
-TRACE is a low-burden convention for making computational research **surveyable** and reproducible. It encodes a chosen topological order directly in filenames and directory names, without requiring a workflow engine or a separate workflow specification. Developed through years of EEG research practice, TRACE also provides a transferable rulebook for disciplining the behavior of AI coding agents in computational research.
+TRACE is a low-burden convention for making computational research **surveyable** and reproducible. It encodes a chosen topological order directly in filenames and directory names, without requiring a workflow engine or a separate workflow specification. Developed through years of EEG research practice, TRACE provides an independently versioned Rulebook for direct use by AI coding agents.
 
 ## Surveyability: make the analysis visible
 
@@ -28,7 +28,9 @@ Reproducibility alone does not ensure that a researcher can quickly understand a
   <img src="Figure2.png" alt="Comparison of script-level and single-stage ownership" width="760">
 </p>
 
-Each logical analysis stage owns exactly one output directory. A primary script and its optional `zz` extension scripts share the same stage and rank. Writes are restricted to that stage's directory; reads from other stages are permitted only from strictly lower-ranked stages. Extension scripts are not independent stages.
+Each logical analysis stage owns exactly one output directory. A primary script and its optional `zz` extension scripts share the same stage and rank. Writes are restricted to that stage's directory; reads from other ranked nodes (input nodes or stages) are permitted only from strictly lower-ranked nodes. Extension scripts are not independent stages.
+
+For code-only publication, the local `code/` directory serves as the Git working tree, exposing all numbered scripts at the repository root and keeping computational products outside it. Clone such a repository into `<project>/code/`. The repository distributing TRACE itself is exempt from the analysis-project layout.
 
 ## The art of p-numbering
 
@@ -36,7 +38,7 @@ Each logical analysis stage owns exactly one output directory. A primary script 
   <img src="Figure3.png" alt="The anatomy of a p-number and the Decimal Chunking Principle" width="760">
 </p>
 
-Primary p-numbers encode stage identity and topological rank. Chunking digits support meaningful groups; annotative digits reserve space for semantically affiliated stages; intranodal digits following `zz` order scripts within a stage without adding independent rank or output ownership. Generous numbering and carefully placed stage boundaries accommodate later changes and reduce avoidable recomputation.
+Primary p-numbers encode ranked-node identity and topological rank. Chunking digits support meaningful groups; annotative digits reserve space for semantically affiliated stages; intranodal digits following `zz` order scripts within a stage without adding independent rank or output ownership. Generous numbering and carefully placed stage boundaries accommodate later changes and reduce avoidable recomputation.
 
 ## TRACE Rulebook: the normative specification
 
@@ -44,11 +46,11 @@ The [TRACE Rulebook](TRACE_Rulebook.md) is the compact, language-independent nor
 
 | Document | Current version | Role |
 |---|---|---|
-| [TRACE Rulebook](TRACE_Rulebook.md) | 1.5.2 | Normative, language-independent specification |
-| [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.2.2 | Additional MATLAB-specific rules |
-| [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.5.2 | Revision history and verification status |
+| [TRACE Rulebook](TRACE_Rulebook.md) | 1.6.1 | Normative, language-independent specification |
+| [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.2.4 | Additional MATLAB-specific rules |
+| [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.6.1 | Revision history and verification status |
 
-The Rulebook takes precedence over the manuscript and README for operational compliance. The manuscript explains the theoretical foundations and design rationale; its current version predates the finalized Rulebook and has not yet been synchronized with it.
+The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. The manuscript PDF currently available in this repository (v1.0.0) predates the revised specification.
 
 ## Using TRACE with AI coding agents
 
@@ -62,7 +64,7 @@ Suggested instruction for an AI coding agent:
 >
 > Treat MUST and MUST NOT as mandatory requirements, SHOULD as recommendations, and MAY as permissions, as defined by BCP 14. Report violations by rule ID. Do not silently introduce exceptions; ask before making structural decisions not determined by the rules.
 
-For reproducible use of the specification itself, pin the documents to a specific Git commit rather than relying on the evolving `main` branch. Agent compliance and MATLAB execution have not yet been empirically validated; see the changelog for the scope of the GNU Octave example tests.
+For reproducible use of the specification itself, pin the documents to a specific Git commit rather than relying on the evolving `main` branch. Agent compliance and MATLAB execution have not yet been empirically validated; see the changelog for the scope of the GNU Octave and Git example tests.
 
 ## Evidence and scope
 

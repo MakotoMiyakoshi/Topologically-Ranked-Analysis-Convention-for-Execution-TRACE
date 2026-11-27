@@ -1,4 +1,6 @@
-# TRACE changelog: Rulebook v1.3.0 → v1.4.0, MATLAB Profile v1.0.1 → v1.1.0
+# TRACE changelog
+
+# Rulebook v1.3.0 → v1.4.0, MATLAB Profile v1.0.1 → v1.1.0
 
 Response to GPT-6.2's v1.4.0 proposal. Proposal sections are cited as §1–§10.
 
@@ -72,3 +74,32 @@ All other rules and rule IDs are unchanged. Textual review only; MATLAB executio
 - E1: completion MUST NOT be achieved by suppressing failures that E8 requires to propagate. This closes an agent misreading of E1 as a license for blanket try/catch.
 - G6: a multi-script stage places its E8 check in a final extension with the highest X (e.g., `zz99`). Correction extensions inserted later then still run before the check.
 - Verification (A4): the M5 examples of v1.2.1 and v1.2.2 were executed under GNU Octave 8.4.0, not MATLAB. Scope: single stage, single script, with stub helpers. Scenarios: one item fails; failed item recovers (stale marker removed); successful item fails (stale product removed); empty item set (halts); corrupt input (v1.2.1 halts, v1.2.2 isolates); every item fails from a programming error (v1.2.2 halts via the zero-success check). Multi-script stages and MATLAB itself were not tested.
+
+---
+
+# Rulebook v1.5.2 → v1.6.0, MATLAB Profile v1.2.2 → v1.2.3 (proposed publication-layout amendment)
+
+- L8 (new): a standalone Git repository publishing a TRACE project's analysis code exposes the local `code/` contents at its repository root. Primary and extension scripts appear directly at the root; supporting-code paths relative to `code/` are preserved. A root-level `README.md` must comply with D5 and describe restoration of the local layout, required inputs, and dependencies.
+- Scope: distinguish the code-publication layout from the executable local analysis-project layout. L1 and L2 remain unchanged. Restore the local layout before execution; publication-only files must not be placed directly in local `code/`. No particular export or Git workflow is mandated.
+- MATLAB Profile: update only the document version and Rulebook compatibility reference. M1–M6 and the code example are unchanged, including the M4 root-path convention.
+- All existing Rulebook IDs and unrelated rules are unchanged. Textual consistency and diff checked; Git export/restoration and agent compliance have not been empirically tested. Pending Opus 5.5 review.
+
+---
+
+# Rulebook v1.6.0 → v1.6.1, MATLAB Profile v1.2.3 → v1.2.4 (Opus 5.5 review; author decision)
+
+v1.6.0 was not approved. Its publication layout could not be produced from a single working tree, and an unrestored clone executed silently outside the project.
+
+- U9 → L2, L8 (author decision: `code/` is the Git working tree).
+  - v1.6.0 combined L1 (`.git` only at the project root), L2 (only scripts directly in `code/`), and the L8 ban on publication-only files in `code/`. A compliant workflow therefore had to keep a published copy of the code synchronized by hand with local `code/`. This is a double representation of the code itself, which D5 rejects for order and edges.
+  - L2: if `code/` is a Git working tree, it MAY directly contain `.git`, `.gitignore`, `.gitattributes`, `.gitmodules`, `README.md`, and `LICENSE` (with or without an extension). No script reads them. These names do not match the N grammar, so E3 parsing excludes them.
+  - L8 rewritten: a code-only publication repository MUST have local `code/` as its working tree. Placement is cloning into `<project>/code/`. The export/restore step and the undefined term "publication-only files" are removed.
+- L8 scope: v1.6.0 also bound a repository publishing the whole project, including output directories, which would forbid complete publication in the local layout. Such repositories are now governed by L1, not L8.
+- L8 completeness: every primary and extension script MUST be included. Non-redistributable supporting code MAY be omitted; `README.md` states how to obtain it at its pinned version.
+- L8 README: MAY name input directories (needed for placement instructions), MUST NOT list stages or their order by hand (D5). D4 binds code, not `README.md`.
+- L1: `.gitmodules` added. Submodules are a natural way to pin external code by commit, and the file was missing from the v1.5.0 list.
+- Header: a repository distributing TRACE itself is not bound by these rules. The v1.4.0 changelog recorded this exemption, but it was absent from the v1.6.0 header.
+- Profile M4 and the example: assert that the script's containing directory is named `code` before using the derived root. Under v1.2.3, a script run in a default clone (`git clone <url>` creates `<repo>/`) resolved the root to the clone's parent and created output directories there without error.
+- All other rules and rule IDs are unchanged. Rule count: 41 (40 + L8).
+- Verification (A4): GNU Octave 8.4.0 and Git, not MATLAB. Scope: single stage, single script, stub `runOne`. Default clone: v1.2.3 created `p1200_run_ica/` in the clone's parent; v1.2.4 halted at the M4 assertion and created nothing. Clone into `<project>/code/`: v1.2.4 completed; output was written to `<project>/p1200_run_ica/`; `git status` in `code/` was clean. Windows paths, MATLAB itself, submodules, and agent compliance have not been tested.
+

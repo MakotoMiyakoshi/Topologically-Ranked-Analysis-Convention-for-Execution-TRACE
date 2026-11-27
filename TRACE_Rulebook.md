@@ -1,6 +1,6 @@
-# TRACE Rulebook v1.5.2
+# TRACE Rulebook v1.6.1
 
-Topologically Ranked Analysis Convention for Execution. Normative specification of TRACE. Scope: computational analysis projects. Capitalized MUST, MUST NOT, SHOULD, MAY follow BCP 14 (RFC 2119, RFC 8174). Rule IDs are stable; cite them when reporting.
+Topologically Ranked Analysis Convention for Execution. Normative specification of TRACE. Scope: computational analysis projects and publication of their code (L8). A repository distributing TRACE itself (rulebook, profiles, tools) is not bound by these rules. Capitalized MUST, MUST NOT, SHOULD, MAY follow BCP 14 (RFC 2119, RFC 8174). Rule IDs are stable; cite them when reporting.
 
 ## 0. Terms
 
@@ -29,13 +29,14 @@ D                 [A-Za-z0-9_]+
 
 ## 2. Layout (L)
 
-- L1 The project root contains only `code/`, the directories of existing ranked nodes, and version-control metadata (`.git`, `.gitignore`, `.gitattributes`).
-- L2 `code/` directly contains only primary and extension scripts. Non-numbered code resides in subdirectories of `code/`, named freely.
+- L1 The project root contains only `code/`, the directories of existing ranked nodes, and version-control metadata (`.git`, `.gitignore`, `.gitattributes`, `.gitmodules`).
+- L2 `code/` directly contains only primary and extension scripts. Non-numbered code resides in subdirectories of `code/`, named freely. If `code/` is a Git working tree, it MAY also directly contain `.git`, `.gitignore`, `.gitattributes`, `.gitmodules`, `README.md`, and `LICENSE` (with or without an extension). No script reads these files.
 - L3 Each stage owns exactly one output directory; extension scripts own none. Subdirectories inside an output directory MAY be used and create no ranked node.
 - L4 Every stage that no other stage reads MUST serve an identifiable purpose (reporting, visualization, validation). A script that fails E1 or serves no such purpose MUST NOT carry a p-number.
 - L5 No script writes to an input directory. Primary inputs outside the project root are outside the ranked graph.
 - L6 Output directories and products MUST NOT be symbolic links or junctions. An input directory MAY be a link to external storage.
 - L7 OS-generated files (`desktop.ini`, `Thumbs.db`, `.DS_Store`) are ignored: not violations, never read.
+- L8 A standalone Git repository publishing only the code of a TRACE project (e.g., on GitHub) MUST have the local `code/` as its working tree, so its root satisfies L2 and supporting code keeps its paths relative to `code/`. Every primary and extension script MUST be included. Supporting code that cannot be redistributed MAY be omitted. The repository MUST include a root-level `README.md` that complies with D5, states that the repository is placed as `<project>/code/` (e.g., by cloning into that path), and explains how to obtain required primary inputs and any omitted supporting code at its pinned version. `README.md` MAY name input directories and MUST NOT list stages or their order by hand. A repository publishing the whole project uses the local layout (L1) and is not governed by L8.
 
 ## 3. Dependencies and ownership (D)
 
@@ -98,7 +99,7 @@ D                 [A-Za-z0-9_]+
 
 ## 7. Undefined (U)
 
-None currently. Resolved: U1→G7, L5; U2→L2; U3→O5; U4→D4; U5→N grammar; U6→L1, L7; U7→E8, E9; U8→L6. New items continue from U9.
+None currently. Resolved: U1→G7, L5; U2→L2; U3→O5; U4→D4; U5→N grammar; U6→L1, L7; U7→E8, E9; U8→L6; U9 (publication layout)→L2, L8. New items continue from U10.
 
 ## 8. Agent protocol (A)
 
