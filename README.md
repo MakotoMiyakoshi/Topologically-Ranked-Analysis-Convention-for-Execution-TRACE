@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="TRACE_banner.png" alt="TRACE: Ariadne's thread" width="760">
+  <img src="TRACE_banner_vector.svg" alt="TRACE: Ariadne's thread" width="760">
 </p>
 
 # Topologically Ranked Analysis Convention for Execution (TRACE)
