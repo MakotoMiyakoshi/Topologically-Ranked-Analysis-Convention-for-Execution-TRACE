@@ -6,7 +6,7 @@
 
 *The Art of Coding That Spins Ariadne's Thread*
 
-**Manuscript v2.0.0 | Rulebook v1.6.1**
+**Manuscript v2.0.0 (under peer review) | Rulebook v1.6.1**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -72,7 +72,7 @@ The manuscript reports 22,200 filename-sorting tests, including 21,828 tests of 
 
 ## Citation
 
-Miyakoshi, M. (2026). *Topologically Ranked Analysis Convention for Execution (TRACE): The Art of Coding That Spins Ariadne's Thread*. Version 2.0.0. Manuscript. [Repository](https://github.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE).
+Miyakoshi, M. (2026). *Topologically Ranked Analysis Convention for Execution (TRACE): The Art of Coding That Spins Ariadne's Thread*. Version 2.0.0. Manuscript under peer review. [Repository](https://github.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE).
 
 Author ORCID: [0000-0002-4062-6679](https://orcid.org/0000-0002-4062-6679).
 
