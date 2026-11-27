@@ -6,11 +6,11 @@
 
 *The Art of Coding That Spins Ariadne's Thread*
 
-**Manuscript v1.0.0 (under peer review) | Rulebook v1.6.1**
+**Manuscript v2.0.0 | Rulebook v1.6.1**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-**[Read the full manuscript (PDF)](TRACE_v1.0.0.pdf)** · **[Read the TRACE Rulebook (Markdown)](TRACE_Rulebook.md)**
+**[Read the full manuscript (PDF)](TRACE_v2.0.0.pdf)** · **[Read the TRACE Rulebook (Markdown)](TRACE_Rulebook.md)**
 
 TRACE is a low-burden convention for making computational research **surveyable** and reproducible. It encodes a chosen topological order directly in filenames and directory names, without requiring a workflow engine or a separate workflow specification. Developed through years of EEG research practice, TRACE provides an independently versioned Rulebook for direct use by AI coding agents.
 
@@ -50,7 +50,7 @@ The [TRACE Rulebook](TRACE_Rulebook.md) is the compact, language-independent nor
 | [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.2.4 | Additional MATLAB-specific rules |
 | [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.6.1 | Revision history and verification status |
 
-The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. The manuscript PDF currently available in this repository (v1.0.0) predates the revised specification.
+The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. Manuscript v2.0.0 reflects the principal changes in Rulebook v1.6.1.
 
 ## Using TRACE with AI coding agents
 
@@ -72,7 +72,7 @@ The manuscript reports 22,200 filename-sorting tests, including 21,828 tests of 
 
 ## Citation
 
-Miyakoshi, M. (2026). *Topologically Ranked Analysis Convention for Execution (TRACE): The Art of Coding That Spins Ariadne's Thread*. Version 1.0.0. Manuscript under peer review. [Repository](https://github.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE).
+Miyakoshi, M. (2026). *Topologically Ranked Analysis Convention for Execution (TRACE): The Art of Coding That Spins Ariadne's Thread*. Version 2.0.0. Manuscript. [Repository](https://github.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE).
 
 Author ORCID: [0000-0002-4062-6679](https://orcid.org/0000-0002-4062-6679).
 
