@@ -8,6 +8,8 @@
 
 **Version 1.0.0 | Manuscript under peer review**
 
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
 **[Read the full manuscript (PDF)](TRACE_v1.0.0.pdf)**
 
 TRACE is a low-burden convention for making computational research **surveyable** and reproducible. It encodes a chosen topological order directly in filenames and directory names, without requiring a workflow engine or a separate workflow specification. Developed through years of EEG research practice, TRACE is also proposed as a transferable rulebook for disciplining the behavior of AI coding agents in computational research.
@@ -53,3 +55,9 @@ The manuscript reports 22,200 filename-sorting tests, including 21,828 tests of 
 Miyakoshi, M. (2026). *Topologically Ranked Analysis Convention for Execution (TRACE): The Art of Coding That Spins Ariadne's Thread*. Version 1.0.0. Manuscript under peer review. [Repository](https://github.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE).
 
 Author ORCID: [0000-0002-4062-6679](https://orcid.org/0000-0002-4062-6679).
+
+## License
+
+Copyright © 2026 Makoto Miyakoshi.
+
+Except where otherwise noted, the contents of this repository are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the full license text. Third-party material remains subject to its respective rights.
