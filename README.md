@@ -6,13 +6,13 @@
 
 *The Art of Coding That Spins Ariadne's Thread*
 
-**Version 1.0.0 | Manuscript under peer review**
+**Manuscript v1.0.0 (under peer review) | Rulebook v1.5.2**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
-**[Read the full manuscript (PDF)](TRACE_v1.0.0.pdf)**
+**[Read the full manuscript (PDF)](TRACE_v1.0.0.pdf)** · **[Read the TRACE Rulebook (Markdown)](TRACE_Rulebook.md)**
 
-TRACE is a low-burden convention for making computational research **surveyable** and reproducible. It encodes a chosen topological order directly in filenames and directory names, without requiring a workflow engine or a separate workflow specification. Developed through years of EEG research practice, TRACE is also proposed as a transferable rulebook for disciplining the behavior of AI coding agents in computational research.
+TRACE is a low-burden convention for making computational research **surveyable** and reproducible. It encodes a chosen topological order directly in filenames and directory names, without requiring a workflow engine or a separate workflow specification. Developed through years of EEG research practice, TRACE also provides a transferable rulebook for disciplining the behavior of AI coding agents in computational research.
 
 ## Surveyability: make the analysis visible
 
@@ -38,13 +38,31 @@ Each logical analysis stage owns exactly one output directory. A primary script 
 
 Primary p-numbers encode stage identity and topological rank. Chunking digits support meaningful groups; annotative digits reserve space for semantically affiliated stages; intranodal digits following `zz` order scripts within a stage without adding independent rank or output ownership. Generous numbering and carefully placed stage boundaries accommodate later changes and reduce avoidable recomputation.
 
+## TRACE Rulebook: the normative specification
+
+The [TRACE Rulebook](TRACE_Rulebook.md) is the compact, language-independent normative specification of TRACE, written for AI coding agents. It contains operational rules, naming conventions, dependency and ownership constraints, reconstruction requirements, design guidelines, and an agent protocol. Stable rule IDs and BCP 14 keywords distinguish mandatory requirements from recommendations and permissions.
+
+| Document | Current version | Role |
+|---|---|---|
+| [TRACE Rulebook](TRACE_Rulebook.md) | 1.5.2 | Normative, language-independent specification |
+| [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.2.2 | Additional MATLAB-specific rules |
+| [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.5.2 | Revision history and verification status |
+
+The Rulebook takes precedence over the manuscript and README for operational compliance. The manuscript explains the theoretical foundations and design rationale; its current version predates the finalized Rulebook and has not yet been synchronized with it.
+
 ## Using TRACE with AI coding agents
 
-Use the [full manuscript](TRACE_v1.0.0.pdf) as the authoritative rulebook. Section 2 defines the mandatory conventions; Section 3 describes the design principles. The examples on this page introduce TRACE but do not replace its formal specification.
+Provide the Rulebook to your coding agent before it creates, organizes, modifies, or reviews a computational analysis project. For MATLAB projects, also provide the MATLAB Profile. Reading the full manuscript is not required for applying the rules.
 
 Suggested instruction for an AI coding agent:
 
-> Read the TRACE manuscript before organizing or modifying this computational research project. Follow Section 2 as mandatory conventions and Section 3 as design principles. Do not silently introduce exceptions.
+> Read and follow the TRACE Rulebook: https://raw.githubusercontent.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE/main/TRACE_Rulebook.md
+>
+> For MATLAB projects, also read and follow the TRACE MATLAB Profile: https://raw.githubusercontent.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE/main/TRACE_MATLAB_Profile.md
+>
+> Treat MUST and MUST NOT as mandatory requirements, SHOULD as recommendations, and MAY as permissions, as defined by BCP 14. Report violations by rule ID. Do not silently introduce exceptions; ask before making structural decisions not determined by the rules.
+
+For reproducible use of the specification itself, pin the documents to a specific Git commit rather than relying on the evolving `main` branch. Agent compliance and MATLAB execution have not yet been empirically validated; see the changelog for the scope of the GNU Octave example tests.
 
 ## Evidence and scope
 
