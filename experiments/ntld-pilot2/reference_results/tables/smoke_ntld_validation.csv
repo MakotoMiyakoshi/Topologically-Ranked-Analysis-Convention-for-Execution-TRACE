@@ -1,0 +1,8 @@
+test_case,vertices,net_height_tld,ntld,brute_force_minimum_tld,valid_linear_extensions,absolute_error,identity_error,tie_reversal_error,pass
+chain,4,0,0,0,1,0,0,0,1
+antichain,4,10,1,10,24,0,0,0,1
+fork,3,1,0.25,1,2,0,0,0,1
+merge,3,1,0.25,1,2,0,0,0,1
+transitive_edge,3,0,0,0,1,0,0,0,1
+all_64_upper_triangular_4_node_DAGs,4,NaN,NaN,NaN,315,0,0,0,1
+selected_30_main_DAGs_identity_and_tie_reversal,NaN,NaN,NaN,NaN,NaN,NaN,0,0,1

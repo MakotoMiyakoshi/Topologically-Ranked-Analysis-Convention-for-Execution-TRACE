@@ -1,0 +1,112 @@
+{
+  "analysis": "TRACE Pilot 2 post hoc structural advantage",
+  "scope": "Single new stage; numerically equivalent reconstruction of audited frozen results",
+  "matlab": "24.2.0.2806996 (R2024b) Update 3",
+  "computer": "PCWIN64",
+  "permutations": 9999,
+  "primaryPermutationSeed": 2.02611296E+8,
+  "secondaryPermutationSeeds": [
+    2.02611297E+8,
+    2.02611298E+8,
+    2.02611299E+8
+  ],
+  "logRatioPermutationSeed": 2.026113E+8,
+  "bootstrapReplicates": 50000,
+  "bootstrapSeed": 2.026120101E+9,
+  "verification": {
+    "primary": {
+      "n": 0,
+      "moderator_scale": 0,
+      "beta": 0,
+      "HC3_SE": 0,
+      "HC3_CI": 0,
+      "HC3_p": 0,
+      "OLS_SE": 0,
+      "OLS_CI": 0,
+      "OLS_p": 0,
+      "permutation_p": 0,
+      "used": 0,
+      "residual": 0,
+      "diagnostics": 0,
+      "condition_number": 0
+    },
+    "pairedMean": {
+      "n": 0,
+      "trace": 0,
+      "conventional": 0,
+      "meanDifference": 0,
+      "differenceCI": 0,
+      "p": 0,
+      "t": 0,
+      "gz": 0,
+      "standardizedEffectCI": 0
+    },
+    "graphMaximumAbsoluteError": [
+      4.4408920985006262E-16,
+      4.9737991503207013E-14,
+      4.4408920985006262E-16
+    ],
+    "synthetic": {
+      "graphCases": 5,
+      "analyticCrossings": true,
+      "QRRefits": true,
+      "rankDeficientDraw": true,
+      "interactionCrossings": true
+    },
+    "commonSupportBounds": {
+      "bounds": 0
+    },
+    "commonSupport": {
+      "n": 0,
+      "moderator_scale": 0,
+      "beta": 0,
+      "HC3_SE": 0,
+      "HC3_CI": 0,
+      "HC3_p": 0,
+      "OLS_SE": 0,
+      "OLS_CI": 0,
+      "OLS_p": 0,
+      "permutation_p": 0,
+      "used": 0,
+      "residual": 0,
+      "diagnostics": 0,
+      "condition_number": 0
+    }
+  },
+  "traceSpecificationCommit": "5ab11eb7071037e5b4e86da684e068aae20c6277",
+  "rulebookVersion": "1.6.1",
+  "rulebookBlob": "77992ec6013f1e2a5e0832ecd970fb5ccbd55446",
+  "matlabProfileVersion": "1.2.4",
+  "matlabProfileBlob": "38dd8b6a255a08f22d01ac3bd8574ddb43acefbf",
+  "upstreamErrorMarkers": [],
+  "baselineFileCount": 34,
+  "sealedEvidenceFileCount": 2438,
+  "hashesUnchanged": true,
+  "codeAnalyzerFindings": 0,
+  "products": [
+    "advantage_regions.csv",
+    "analysis_data.mat",
+    "analysis_manifest.json",
+    "attempt_accounting.csv",
+    "bootstrap_draws.mat",
+    "bootstrap_summary.json",
+    "crossover_estimates.csv",
+    "executive_summary_ja.md",
+    "failure_aware_classification.csv",
+    "figure1_incomparability_vs_paired_tokens.png",
+    "figure2_stage_specific_advantage_regions.png",
+    "figure3_performance_aware_token_cost.png",
+    "figure4_structural_distance_comparison.png",
+    "implementation_hashes.sha256",
+    "influence_diagnostics.csv",
+    "input_hashes.sha256",
+    "model_results.json",
+    "paired_dag_outcomes.csv",
+    "prediction_grid.csv",
+    "report.md",
+    "secondary_moderator_tests.csv",
+    "smoke_structural_validation.csv",
+    "structural_metric_correlations.csv",
+    "structural_metrics.csv"
+  ]
+}

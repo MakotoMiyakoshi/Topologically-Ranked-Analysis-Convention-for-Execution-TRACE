@@ -1,0 +1,576 @@
+{
+  "replicates": 50000,
+  "seed": 2.026120102E+9,
+  "rng": "twister",
+  "sampling": "15 DAGs per stage drawn with replacement; identical indices for both moderators",
+  "centering": "Within-stage means and pooled scale (denominator 30-2) recomputed on all 30 sampled rows in every draw",
+  "missingness": "DAG 8 keeps a missing outcome in every draw; no imputation",
+  "responseMasks": "Original primary, common-support, joint-success and joint-common-support masks travel with each resampled DAG",
+  "support": "Observed support is the frozen range of moderator values with outcomes in the model",
+  "validityAccounting": [
+    {
+      "moderator": "incomparability",
+      "model": "primary",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    },
+    {
+      "moderator": "incomparability",
+      "model": "common_support",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    },
+    {
+      "moderator": "incomparability",
+      "model": "joint_success",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    },
+    {
+      "moderator": "incomparability",
+      "model": "joint_common_support",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    },
+    {
+      "moderator": "ntld",
+      "model": "primary",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    },
+    {
+      "moderator": "ntld",
+      "model": "common_support",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    },
+    {
+      "moderator": "ntld",
+      "model": "joint_success",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    },
+    {
+      "moderator": "ntld",
+      "model": "joint_common_support",
+      "valid_fits": 50000,
+      "rank_deficient": 0,
+      "other_invalid": 0
+    }
+  ],
+  "crossCheck": {
+    "betaMaximumRelativeError": 8.2915156222455626E-12,
+    "crossingMaximumRelativeError": 3.5858953029130797E-12,
+    "summaryMaximumRelativeError": 1.8122297504637858E-14,
+    "validityFlagsIdentical": true
+  },
+  "results": {
+    "incomparability": {
+      "primary": {
+        "stage12": {
+          "n": 14,
+          "support": [
+            0.136363636363636,
+            0.893939393939394
+          ],
+          "pointCrossing": 0.47735307071455535,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.11379053609079506,
+            0.47929278044701934,
+            0.94045714160728811
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 47115,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 94.23,
+          "inSupportPercentFinite": 94.23,
+          "standardizedSlope": 9822.17580288056,
+          "rawSlope": 39398.526306335138,
+          "slopePercentiles": [
+            2153.1629116286822,
+            9512.8237477284383,
+            15933.853849462586
+          ],
+          "positiveSlopePercentValid": 99.326
+        },
+        "stage24": {
+          "n": 15,
+          "support": [
+            0.16304347826087,
+            0.898550724637681
+          ],
+          "pointCrossing": 0.72791322799774349,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.42319096052121663,
+            0.72676986368871488,
+            1.3849770694755494
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 40226,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 80.452,
+          "inSupportPercentFinite": 80.452,
+          "standardizedSlope": 9822.17580288056,
+          "rawSlope": 39398.526306335138,
+          "slopePercentiles": [
+            2153.1629116286822,
+            9512.8237477284383,
+            15933.853849462586
+          ],
+          "positiveSlopePercentValid": 99.326
+        }
+      },
+      "common_support": {
+        "stage12": {
+          "n": 13,
+          "support": [
+            0.196969696969697,
+            0.893939393939394
+          ],
+          "pointCrossing": 0.43266910648910129,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            -0.40469200628068636,
+            0.44053542931444772,
+            1.1757722027592314
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 41264,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 82.528,
+          "inSupportPercentFinite": 82.528,
+          "standardizedSlope": 7875.29941078456,
+          "rawSlope": 31589.252445987207,
+          "slopePercentiles": [
+            -13.624850856435238,
+            7649.296848781506,
+            14810.033620204178
+          ],
+          "positiveSlopePercentValid": 97.474
+        },
+        "stage24": {
+          "n": 14,
+          "support": [
+            0.16304347826087,
+            0.891304347826087
+          ],
+          "pointCrossing": 0.82300924213013826,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.26682878673959032,
+            0.8124093856654937,
+            2.3047778484486443
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 29845,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 59.69,
+          "inSupportPercentFinite": 59.69,
+          "standardizedSlope": 7875.29941078456,
+          "rawSlope": 31589.252445987207,
+          "slopePercentiles": [
+            -13.624850856435238,
+            7649.296848781506,
+            14810.033620204178
+          ],
+          "positiveSlopePercentValid": 97.474
+        }
+      },
+      "joint_success": {
+        "stage12": {
+          "n": 13,
+          "support": [
+            0.136363636363636,
+            0.893939393939394
+          ],
+          "pointCrossing": 0.455036609053291,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.058503372015156457,
+            0.45711012867991541,
+            0.87189696144987017
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 47006,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 94.012,
+          "inSupportPercentFinite": 94.012,
+          "standardizedSlope": 10172.08662858257,
+          "rawSlope": 40802.082010077385,
+          "slopePercentiles": [
+            2427.286475779908,
+            9873.2142090851448,
+            16284.894082780595
+          ],
+          "positiveSlopePercentValid": 99.45
+        },
+        "stage24": {
+          "n": 14,
+          "support": [
+            0.16304347826087,
+            0.898550724637681
+          ],
+          "pointCrossing": 0.68118152182242464,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.3757862092547351,
+            0.67779727352055219,
+            1.2623915289208303
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 42997,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 85.994,
+          "inSupportPercentFinite": 85.994,
+          "standardizedSlope": 10172.08662858257,
+          "rawSlope": 40802.082010077385,
+          "slopePercentiles": [
+            2427.286475779908,
+            9873.2142090851448,
+            16284.894082780595
+          ],
+          "positiveSlopePercentValid": 99.45
+        }
+      },
+      "joint_common_support": {
+        "stage12": {
+          "n": 12,
+          "support": [
+            0.196969696969697,
+            0.893939393939394
+          ],
+          "pointCrossing": 0.40193419747869052,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            -0.55721673837333452,
+            0.41301255027276113,
+            1.0535004478516274
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 40264,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 80.528,
+          "inSupportPercentFinite": 80.528,
+          "standardizedSlope": 8245.7523700957445,
+          "rawSlope": 33075.206368579493,
+          "slopePercentiles": [
+            201.4652600313434,
+            8038.5054153769688,
+            15479.843685763532
+          ],
+          "positiveSlopePercentValid": 97.82
+        },
+        "stage24": {
+          "n": 13,
+          "support": [
+            0.16304347826087,
+            0.891304347826087
+          ],
+          "pointCrossing": 0.76106242096395171,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.27735766034205117,
+            0.74941500334533973,
+            2.070859412473407
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 34136,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 68.272,
+          "inSupportPercentFinite": 68.272,
+          "standardizedSlope": 8245.7523700957445,
+          "rawSlope": 33075.206368579493,
+          "slopePercentiles": [
+            201.4652600313434,
+            8038.5054153769688,
+            15479.843685763532
+          ],
+          "positiveSlopePercentValid": 97.82
+        }
+      }
+    },
+    "ntld": {
+      "primary": {
+        "stage12": {
+          "n": 14,
+          "support": [
+            0.087412587412587409,
+            0.79370629370629375
+          ],
+          "pointCrossing": 0.35532701284435642,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            -0.054198550871162404,
+            0.35546785442045348,
+            0.84820481532361014
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 45987,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 91.974,
+          "inSupportPercentFinite": 91.974,
+          "standardizedSlope": 9887.5321136213952,
+          "rawSlope": 39706.873788302844,
+          "slopePercentiles": [
+            1728.0056286318559,
+            9606.1867096688511,
+            16578.586744359174
+          ],
+          "positiveSlopePercentValid": 99.106
+        },
+        "stage24": {
+          "n": 15,
+          "support": [
+            0.082608695652173908,
+            0.82
+          ],
+          "pointCrossing": 0.60686759492216469,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.2936500018306154,
+            0.60157131742514558,
+            1.3441069489422799
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 41927,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 83.854,
+          "inSupportPercentFinite": 83.854,
+          "standardizedSlope": 9887.5321136213952,
+          "rawSlope": 39706.873788302844,
+          "slopePercentiles": [
+            1728.0056286318559,
+            9606.1867096688511,
+            16578.586744359174
+          ],
+          "positiveSlopePercentValid": 99.106
+        }
+      },
+      "common_support": {
+        "stage12": {
+          "n": 14,
+          "support": [
+            0.087412587412587409,
+            0.79370629370629375
+          ],
+          "pointCrossing": 0.35897330609527078,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            -0.043495645863912,
+            0.35856997060221912,
+            0.88523424204713042
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 46303,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 92.606,
+          "inSupportPercentFinite": 92.606,
+          "standardizedSlope": 11064.303446842638,
+          "rawSlope": 44432.614273285704,
+          "slopePercentiles": [
+            1183.9343948337926,
+            10877.413839977617,
+            21198.295406665267
+          ],
+          "positiveSlopePercentValid": 98.596
+        },
+        "stage24": {
+          "n": 11,
+          "support": [
+            0.10304347826086957,
+            0.65
+          ],
+          "pointCrossing": 0.52787667320423082,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.16260376798313481,
+            0.5195164380386581,
+            1.2976604035230046
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 35751,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 71.502,
+          "inSupportPercentFinite": 71.502,
+          "standardizedSlope": 11064.303446842638,
+          "rawSlope": 44432.614273285704,
+          "slopePercentiles": [
+            1183.9343948337926,
+            10877.413839977617,
+            21198.295406665267
+          ],
+          "positiveSlopePercentValid": 98.596
+        }
+      },
+      "joint_success": {
+        "stage12": {
+          "n": 13,
+          "support": [
+            0.087412587412587409,
+            0.79370629370629375
+          ],
+          "pointCrossing": 0.33259533583515988,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            -0.16301926424950816,
+            0.3336931463942579,
+            0.80766157768135338
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 45018,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 90.036,
+          "inSupportPercentFinite": 90.036,
+          "standardizedSlope": 9894.46816342599,
+          "rawSlope": 39734.727943517275,
+          "slopePercentiles": [
+            1676.208450561986,
+            9639.6461926463162,
+            16666.219092917803
+          ],
+          "positiveSlopePercentValid": 99.028
+        },
+        "stage24": {
+          "n": 14,
+          "support": [
+            0.082608695652173908,
+            0.82
+          ],
+          "pointCrossing": 0.57258746192976018,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.23482500755269009,
+            0.56533435329620452,
+            1.2750893198257462
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 43167,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 86.334,
+          "inSupportPercentFinite": 86.334,
+          "standardizedSlope": 9894.46816342599,
+          "rawSlope": 39734.727943517275,
+          "slopePercentiles": [
+            1676.208450561986,
+            9639.6461926463162,
+            16666.219092917803
+          ],
+          "positiveSlopePercentValid": 99.028
+        }
+      },
+      "joint_common_support": {
+        "stage12": {
+          "n": 13,
+          "support": [
+            0.087412587412587409,
+            0.79370629370629375
+          ],
+          "pointCrossing": 0.34227816732009653,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            -0.093952846731698153,
+            0.34266170971670157,
+            0.80396029385780921
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 46183,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 92.366,
+          "inSupportPercentFinite": 92.366,
+          "standardizedSlope": 11654.306340365345,
+          "rawSlope": 46801.979061043567,
+          "slopePercentiles": [
+            1470.2173824058343,
+            11499.3282812523,
+            22201.187525672016
+          ],
+          "positiveSlopePercentValid": 98.794
+        },
+        "stage24": {
+          "n": 10,
+          "support": [
+            0.10304347826086957,
+            0.65
+          ],
+          "pointCrossing": 0.46933762819022667,
+          "pointLocation": "inside",
+          "crossingPercentiles": [
+            0.10203589298594955,
+            0.45773012965740367,
+            1.1588467152751385
+          ],
+          "validFits": 50000,
+          "rankDeficient": 0,
+          "otherInvalid": 0,
+          "finiteCrossings": 50000,
+          "inSupport": 39285,
+          "finitePercentAll": 100,
+          "inSupportPercentAll": 78.57,
+          "inSupportPercentFinite": 78.57,
+          "standardizedSlope": 11654.306340365345,
+          "rawSlope": 46801.979061043567,
+          "slopePercentiles": [
+            1470.2173824058343,
+            11499.3282812523,
+            22201.187525672016
+          ],
+          "positiveSlopePercentValid": 98.794
+        }
+      }
+    }
+  }
+}

@@ -70,6 +70,18 @@ For reproducible use of the specification itself, pin the documents to a specifi
 
 The manuscript reports 22,200 filename-sorting tests, including 21,828 tests of uniform-width listings. All uniform-width tests preserved global stage order; some sorting configurations did not preserve parent-first order. Automated reconstruction therefore requires parsing the p-numbers or a verified sorting procedure. These tests address sorting compatibility, not the cognitive benefits or AI compliance of TRACE.
 
+## Empirical Evaluation: TRACE Pilot 2
+
+TRACE Pilot 2 tested how dependency structure relates to input-token consumption in a paired TRACE versus Conventional comparison across 30 synthetic DAGs. The paired mean difference was −3,646 input tokens (TRACE minus Conventional, 95% CI −12,149 to +4,856, p = 0.388). The pilot did not establish average token savings.
+
+The stage-adjusted slopes were +9,822 tokens per pooled within-stage standard deviation of incomparability fraction (HC3 p = 0.0149) and +9,887 for normalized total linear discrepancy (NTLD, HC3 p = 0.0300). Exploratory model comparisons did not establish better prediction from NTLD. These results concern input-token usage in this experiment. The filename-sorting results and the scope of the agent-compliance statement above are separate evidence.
+
+<p align="center">
+  <img src="experiments/ntld-pilot2/project/p1220_ntld_structural_analysis/figure1_ntld_regression.png" alt="Token differences and NTLD regression by DAG size" width="760">
+</p>
+
+See the [Pilot 2 reproducibility package](experiments/ntld-pilot2/README.md) for the [graph metric definitions](experiments/ntld-pilot2/README.md#graph-structural-metrics), experimental design, fixed inputs, verification results, and MATLAB reproduction instructions.
+
 ## Citation
 
 Miyakoshi, M. (2026). *Topologically Ranked Analysis Convention for Execution (TRACE): The Art of Coding That Spins Ariadne's Thread*. Version 2.0.0. Manuscript under peer review. [Repository](https://github.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE).

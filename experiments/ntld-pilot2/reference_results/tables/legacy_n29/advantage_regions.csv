@@ -1,0 +1,47 @@
+method,model,moderator,stages,region,first_grid_point,last_grid_point,points
+HC3 pointwise mean CI,common_support,incomparability,12,uncertain,0.196969696969697,0.893939393939394,101
+HC3 pointwise mean CI,common_support,incomparability,24,TRACE savings,0.16304347826087,0.388804347826087,32
+HC3 pointwise mean CI,common_support,incomparability,24,uncertain,0.396086956521739,0.891304347826087,69
+HC3 pointwise mean CI,joint_common_support,incomparability,12,uncertain,0.196969696969697,0.893939393939394,101
+HC3 pointwise mean CI,joint_common_support,incomparability,24,TRACE savings,0.16304347826087,0.308695652173913,21
+HC3 pointwise mean CI,joint_common_support,incomparability,24,uncertain,0.315978260869566,0.891304347826087,80
+HC3 pointwise mean CI,joint_success,incomparability,12,uncertain,0.136363636363636,0.893939393939394,101
+HC3 pointwise mean CI,joint_success,incomparability,24,TRACE savings,0.16304347826087,0.332210144927537,24
+HC3 pointwise mean CI,joint_success,incomparability,24,uncertain,0.339565217391305,0.898550724637681,77
+HC3 pointwise mean CI,primary,incomparability,12,uncertain,0.136363636363636,0.893939393939394,101
+HC3 pointwise mean CI,primary,incomparability,24,TRACE savings,0.16304347826087,0.391050724637681,32
+HC3 pointwise mean CI,primary,incomparability,24,uncertain,0.39840579710145,0.898550724637681,69
+HC3 pointwise mean CI,common_support,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+HC3 pointwise mean CI,common_support,ntld,24,uncertain,0.10304347826087,0.65,101
+HC3 pointwise mean CI,joint_common_support,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+HC3 pointwise mean CI,joint_common_support,ntld,24,uncertain,0.10304347826087,0.65,101
+HC3 pointwise mean CI,joint_success,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+HC3 pointwise mean CI,joint_success,ntld,24,TRACE savings,0.0826086956521739,0.18584347826087,15
+HC3 pointwise mean CI,joint_success,ntld,24,uncertain,0.193217391304348,0.82,86
+HC3 pointwise mean CI,primary,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+HC3 pointwise mean CI,primary,ntld,24,TRACE savings,0.0826086956521739,0.259582608695652,25
+HC3 pointwise mean CI,primary,ntld,24,uncertain,0.26695652173913,0.82,76
+bootstrap percentile pointwise mean CI,common_support,incomparability,12,uncertain,0.196969696969697,0.893939393939394,101
+bootstrap percentile pointwise mean CI,common_support,incomparability,24,TRACE savings,0.16304347826087,0.439782608695652,39
+bootstrap percentile pointwise mean CI,common_support,incomparability,24,uncertain,0.447065217391305,0.891304347826087,62
+bootstrap percentile pointwise mean CI,joint_common_support,incomparability,12,uncertain,0.196969696969697,0.893939393939394,101
+bootstrap percentile pointwise mean CI,joint_common_support,incomparability,24,TRACE savings,0.16304347826087,0.366956521739131,29
+bootstrap percentile pointwise mean CI,joint_common_support,incomparability,24,uncertain,0.374239130434783,0.891304347826087,72
+bootstrap percentile pointwise mean CI,joint_success,incomparability,12,uncertain,0.136363636363636,0.893939393939394,101
+bootstrap percentile pointwise mean CI,joint_success,incomparability,24,TRACE savings,0.16304347826087,0.376340579710145,30
+bootstrap percentile pointwise mean CI,joint_success,incomparability,24,uncertain,0.383695652173913,0.898550724637681,71
+bootstrap percentile pointwise mean CI,primary,incomparability,12,uncertain,0.136363636363636,0.893939393939394,101
+bootstrap percentile pointwise mean CI,primary,incomparability,24,TRACE savings,0.16304347826087,0.43518115942029,38
+bootstrap percentile pointwise mean CI,primary,incomparability,24,uncertain,0.442536231884058,0.898550724637681,63
+bootstrap percentile pointwise mean CI,common_support,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+bootstrap percentile pointwise mean CI,common_support,ntld,24,TRACE savings,0.10304347826087,0.196026086956522,18
+bootstrap percentile pointwise mean CI,common_support,ntld,24,uncertain,0.201495652173913,0.65,83
+bootstrap percentile pointwise mean CI,joint_common_support,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+bootstrap percentile pointwise mean CI,joint_common_support,ntld,24,TRACE savings,0.10304347826087,0.113982608695652,3
+bootstrap percentile pointwise mean CI,joint_common_support,ntld,24,uncertain,0.119452173913043,0.65,98
+bootstrap percentile pointwise mean CI,joint_success,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+bootstrap percentile pointwise mean CI,joint_success,ntld,24,TRACE savings,0.0826086956521739,0.252208695652174,24
+bootstrap percentile pointwise mean CI,joint_success,ntld,24,uncertain,0.259582608695652,0.82,77
+bootstrap percentile pointwise mean CI,primary,ntld,12,uncertain,0.0874125874125874,0.793706293706294,101
+bootstrap percentile pointwise mean CI,primary,ntld,24,TRACE savings,0.0826086956521739,0.3112,32
+bootstrap percentile pointwise mean CI,primary,ntld,24,uncertain,0.318573913043478,0.82,69
