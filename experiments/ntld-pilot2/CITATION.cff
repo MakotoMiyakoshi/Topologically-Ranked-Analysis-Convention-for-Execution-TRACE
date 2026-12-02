@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it at the permanent commit URL assigned after publication."
+title: "TRACE Pilot 2: NTLD Simulation Reproducibility Package"
+type: software
+authors:
+  - family-names: Miyakoshi
+    given-names: Makoto
+    orcid: "https://orcid.org/0000-0002-4062-6679"
+version: "1.0.0-rc.1"
+license: CC-BY-4.0
+repository-code: "https://github.com/MakotoMiyakoshi/Topologically-Ranked-Analysis-Convention-for-Execution-TRACE"

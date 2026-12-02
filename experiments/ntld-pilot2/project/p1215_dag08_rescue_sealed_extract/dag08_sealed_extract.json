@@ -1,0 +1,149 @@
+{
+  "description": "Approved derived input for the TRACE Pilot 2 Level 1 reproduction: the values the canonical p1220 stage reads from the sealed DAG 8 rescue records, with the seal verification outcome. Session logs, workspace paths and prompt text are not included.",
+  "schema": "dag08-sealed-extract/1",
+  "canonicalStage": "p1220_ntld_structural_analysis",
+  "canonicalImplementationSHA256": "cb5a85b6bc2b212a830c9653ea1e2b302bcc49fd99932c185b416434e5247ac4",
+  "extractor": "private seal-verification and extraction tool",
+  "matlab": "24.2.0.2806996 (R2024b) Update 3",
+  "evidenceSets": [
+    {
+      "name": "rescue-dag08",
+      "sealUtc": "2026-12-01T15:11:43.0963080Z",
+      "reconciliationSHA256": "36b684b323e6c2c290d413c3ed52ff7e04b0d869db849aef24eed385e8483135",
+      "evidenceManifestSHA256": "5641f942f65d824a745b4fdb8e8c7b84786e0b2454114b0aa120935621ec7aee",
+      "filesListed": 108,
+      "filesVerified": 108,
+      "recordFiles": [
+        {
+          "file": "assignment.json",
+          "sha256": "115d6cce7b5269d5dd149b96860bfcd44263399655ed8da778e2ae7c7d9050aa"
+        },
+        {
+          "file": "session.json",
+          "sha256": "85cb5db3d056f62a1284b937370fa98325ccc79d618387dda9002602f416de58"
+        },
+        {
+          "file": "process.json",
+          "sha256": "625dc411d9724c14715aa90c279018a8503606c29b43da1f15deece17e0cd0e8"
+        },
+        {
+          "file": "prompt.txt",
+          "sha256": "9ba1896eb0474a922372340ec074ba3a3af87e79db8fd50df93ac03b5d44f76b"
+        },
+        {
+          "file": "invocation.json",
+          "sha256": "7f0053d3537fb593282b922184200b996bd08954aa8d64c356d60e6ebd186473"
+        }
+      ]
+    },
+    {
+      "name": "rescue-dag08-retest132",
+      "sealUtc": "2026-12-01T18:45:55.9885714Z",
+      "reconciliationSHA256": "deae78c4726509b365f6bbf4bea034fe4caf1fb383bab8b64bac6671f94ebec9",
+      "evidenceManifestSHA256": "842390ce4c90bac1bd0f50d91518cc5885d0802f5953a589f3ba464f4ada76f6",
+      "filesListed": 78,
+      "filesVerified": 78,
+      "recordFiles": [
+        {
+          "file": "assignment.json",
+          "sha256": "16dbb8c30841fe77b4c05d8cd815da20bae28e4a28bc9a9092cb55b36b926e3b"
+        },
+        {
+          "file": "session.json",
+          "sha256": "390ccce78dc7fc13be484c0f367d727707bf36c0aab7f5ad4c4188c036c96d1a"
+        },
+        {
+          "file": "process.json",
+          "sha256": "6abce398ac6e06b35171af8372ce93f48fe22e54648a3288e06c3705b66e3314"
+        },
+        {
+          "file": "prompt.txt",
+          "sha256": "939aa4390b7ce14e90dfd0d9a7bd738803026f372b44683669d99f4d994ca4e3"
+        },
+        {
+          "file": "invocation.json",
+          "sha256": "7dd1d17ca76436e93c4663649c56cc7f86319feb7076a7cc337c1186c50e715d"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "condition": "TRACE",
+      "launch": 131,
+      "evidenceSet": "rescue-dag08",
+      "record": "rescue_dag08_trace_300s",
+      "assignment": {
+        "condition": 1,
+        "diagram": 8,
+        "task": 1,
+        "candidate": 1248,
+        "sourceTrial": "trial_044",
+        "id": "rescue_dag08_trace_300s"
+      },
+      "session": {
+        "completedTurns": 1,
+        "failedTurns": 0,
+        "malformedLines": 0,
+        "telemetryComplete": true,
+        "forbiddenTools": false,
+        "sessionIdCount": 1,
+        "sessionId": "131",
+        "inputTokens": 52274
+      },
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "seconds": 21.2214054
+      },
+      "promptSHA256": "9ba1896eb0474a922372340ec074ba3a3af87e79db8fd50df93ac03b5d44f76b",
+      "frozenPrompt": "p1166_windows_trial_inputs/prompts/trial_044.txt",
+      "frozenPromptSHA256": "9ba1896eb0474a922372340ec074ba3a3af87e79db8fd50df93ac03b5d44f76b",
+      "frozenPromptIdentical": true,
+      "invocationArgumentCount": 50,
+      "invocationMentionsTimeout": false,
+      "launcherTimeoutMs": 300000
+    },
+    {
+      "condition": "Conventional",
+      "launch": 132,
+      "evidenceSet": "rescue-dag08-retest132",
+      "record": "rescue_dag08_conventional_300s_retest132",
+      "assignment": {
+        "condition": 2,
+        "diagram": 8,
+        "task": 1,
+        "candidate": 1248,
+        "sourceTrial": "trial_043",
+        "id": "rescue_dag08_conventional_300s_retest132"
+      },
+      "session": {
+        "completedTurns": 1,
+        "failedTurns": 0,
+        "malformedLines": 0,
+        "telemetryComplete": true,
+        "forbiddenTools": false,
+        "sessionIdCount": 1,
+        "sessionId": "132",
+        "inputTokens": 51881
+      },
+      "process": {
+        "exit": 0,
+        "timedOut": false,
+        "seconds": 17.5800755
+      },
+      "promptSHA256": "939aa4390b7ce14e90dfd0d9a7bd738803026f372b44683669d99f4d994ca4e3",
+      "frozenPrompt": "p1166_windows_trial_inputs/prompts/trial_043.txt",
+      "frozenPromptSHA256": "939aa4390b7ce14e90dfd0d9a7bd738803026f372b44683669d99f4d994ca4e3",
+      "frozenPromptIdentical": true,
+      "invocationArgumentCount": 50,
+      "invocationMentionsTimeout": false,
+      "launcherTimeoutMs": 300000
+    }
+  ],
+  "modelVisibleAudit": {
+    "performedOutsideStage": true,
+    "result": "Full model-visible context identical to original trial_044/trial_043 sessions after normalizing UUIDs, dates, create_time, the random helper folder and workspace/record paths; codex argv (50 arguments) identical after path normalization and free of any timeout; launcher timeoutMs 120000 -> 300000 used only by the process watchdog.",
+    "logKeptPrivate": true
+  }
+}

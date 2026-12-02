@@ -1,0 +1,404 @@
+{
+  "analysis": "TRACE Pilot 2 NTLD-based structural analysis",
+  "stage": "p1220_ntld_structural_analysis",
+  "scope": "Single stage; primary n = 30 (DAG 8 rescue replacement pair); historical n = 29 in legacy_n29",
+  "matlab": "24.2.0.2806996 (R2024b) Update 3",
+  "computer": "PCWIN64",
+  "platform": "win64",
+  "traceSpecificationCommit": "5ab11eb7071037e5b4e86da684e068aae20c6277",
+  "rulebookVersion": "1.6.1",
+  "rulebookBlob": "77992ec6013f1e2a5e0832ecd970fb5ccbd55446",
+  "matlabProfileVersion": "1.2.4",
+  "matlabProfileBlob": "38dd8b6a255a08f22d01ac3bd8574ddb43acefbf",
+  "seeds": {
+    "bootstrap": 2.026120102E+9,
+    "bootstrapGenerator": "twister",
+    "incomparabilityPermutation": 2.02611296E+8,
+    "ntldPermutation": 2.026120122E+9
+  },
+  "bootstrapReplicates": 50000,
+  "permutations": 9999,
+  "dag8Replacement": {
+    "pi_decision": "DAG 8 rescue pair replaces the missing original pair in the primary analysis (2026-12-01)",
+    "evidenceSets": [
+      "rescue-dag08",
+      "rescue-dag08-retest132"
+    ],
+    "filesVerified": [
+      108,
+      78
+    ],
+    "sealHashes": {
+      "reconciliation": [
+        "36b684b323e6c2c290d413c3ed52ff7e04b0d869db849aef24eed385e8483135",
+        "deae78c4726509b365f6bbf4bea034fe4caf1fb383bab8b64bac6671f94ebec9"
+      ],
+      "evidenceManifest": [
+        "5641f942f65d824a745b4fdb8e8c7b84786e0b2454114b0aa120935621ec7aee",
+        "842390ce4c90bac1bd0f50d91518cc5885d0802f5953a589f3ba464f4ada76f6"
+      ]
+    },
+    "mapping": [
+      {
+        "condition": "TRACE",
+        "launch": 131,
+        "record": "rescue_dag08_trace_300s",
+        "sessionId": "131",
+        "rawInput": 52274,
+        "runtimeSeconds": 21.2214054,
+        "launcherTimeoutSeconds": 300,
+        "sourceTrial": "trial_044",
+        "frozenPromptIdentical": true,
+        "codexArgvTimeoutFree": true,
+        "completedWithin120s": true,
+        "strictSuccess": true
+      },
+      {
+        "condition": "Conventional",
+        "launch": 132,
+        "record": "rescue_dag08_conventional_300s_retest132",
+        "sessionId": "132",
+        "rawInput": 51881,
+        "runtimeSeconds": 17.5800755,
+        "launcherTimeoutSeconds": 300,
+        "sourceTrial": "trial_043",
+        "frozenPromptIdentical": true,
+        "codexArgvTimeoutFree": true,
+        "completedWithin120s": true,
+        "strictSuccess": true
+      }
+    ],
+    "delta": 393,
+    "launch130": {
+      "session": "130",
+      "strictSuccess": 0,
+      "classification": "execution_order",
+      "status": "excluded (CMD/MXC filesystem-access failure)"
+    },
+    "modelVisibleAudit": "Performed outside the stage; log kept private by the data owner; result recorded in p1215_dag08_rescue_sealed_extract/dag08_sealed_extract.json"
+  },
+  "inputs": [
+    {
+      "file": "p0100_design/candidate_pool.mat",
+      "sha256": "07b0248616c78eccad3832799f0ff7991321877ba9774217fbd000837f2d3e03"
+    },
+    {
+      "file": "p0100_design/design.mat",
+      "sha256": "bb9b6da0a5d64aa436f03a0dbd1466ca78436ad462dea0099c022e36f23b7f84"
+    },
+    {
+      "file": "p0100_design/selected_features.csv",
+      "sha256": "b2becdced0d42ad2eb1fe50d4387fc89dc3345a3d241080b71d2aab4babef838"
+    },
+    {
+      "file": "p1180_windows_analysis/paired.mat",
+      "sha256": "2e5848bd15f2598ab0b540cd7a85dedff29612694e54c0e429e6bd72f36a66f6"
+    },
+    {
+      "file": "p1180_windows_analysis/statistics.json",
+      "sha256": "288ee467a3566abfda17473f70b31976ca0a137b7a90a986b41f5447f01ddbee"
+    },
+    {
+      "file": "p1200_structural_advantage_analysis/structural_metrics.csv",
+      "sha256": "7b63025648d7363055518749c5b2e8722c4592528d4bb7a7182d3593d3f9ee8b"
+    },
+    {
+      "file": "p1200_structural_advantage_analysis/paired_dag_outcomes.csv",
+      "sha256": "e830be95d4dbbd36d98f56568b8a3a1aeb24af68f357c78c13757696138aabaa"
+    },
+    {
+      "file": "p1200_structural_advantage_analysis/failure_aware_classification.csv",
+      "sha256": "09caa0d2998f52fbfbf1d235086c9acabcaa277504d0296d4f6698215e7407cc"
+    },
+    {
+      "file": "p1200_structural_advantage_analysis/model_results.json",
+      "sha256": "ddf0fcdef9f3411ac6deda735eef3a62e55b15593312569f5b4503eea48fdfb0"
+    },
+    {
+      "file": "p1200_structural_advantage_analysis/crossover_estimates.csv",
+      "sha256": "8129371be06c75c446a4812d6f71b5319e47f4d3beedf7df34e850e58f8363fd"
+    },
+    {
+      "file": "p1200_structural_advantage_analysis/analysis_manifest.json",
+      "sha256": "b8bf44cb0b1b56c8f0a9388b2b11cdabd083948bf0363cf8634816463451f1d4"
+    },
+    {
+      "file": "p1200_structural_advantage_analysis/report.md",
+      "sha256": "382531fdcdac2812aa24ad0e840206abe131e0603aad8855b11b2decec33fb21"
+    },
+    {
+      "file": "p1210_dag08_rescue_analysis/dag08-retest-paired-comparison.json",
+      "sha256": "3d4bf5dac3943ced0b54282c5826da013df36800571a593b6fa7cb408cdf1bef"
+    },
+    {
+      "file": "p1210_dag08_rescue_analysis/retest-trial-results.json",
+      "sha256": "6c0980fd3f25920579244a4b8dbce552a8346c165defee6a11d97767cc66a711"
+    },
+    {
+      "file": "p1210_dag08_rescue_analysis/rescue-trial-results.json",
+      "sha256": "877560155e9ac01c44a28269e9895e51575123a1d55eafd75a305617f51a6fce"
+    },
+    {
+      "file": "p1210_dag08_rescue_analysis/model-results-original-vs-rescue.json",
+      "sha256": "dc0c927e727d687a9b2a28faa25ddb91723d4cb29348080a0ec55b9de4355764"
+    },
+    {
+      "file": "p1215_dag08_rescue_sealed_extract/dag08_sealed_extract.json",
+      "sha256": "889ac127248f003ed92e34d93baecc20cec3f5621d823ee7463bbe94961aa6eb"
+    }
+  ],
+  "implementation": [
+    {
+      "file": "code/p1220_ntld_structural_analysis.m",
+      "sha256": "1f4ded1c45c5d1730df9b392d08c8c2195b02ab86308090c4ad86aa2b9a650b7"
+    },
+    {
+      "file": "code/support/ntldMetrics.m",
+      "sha256": "ed748e1b2776f6a28e8ead598e8ac1be24d9d934c0e9ddc1a3217e8689f3412d"
+    },
+    {
+      "file": "code/support/ntldBruteForceMinimum.m",
+      "sha256": "fe8ef45d3d14d5bc82457d6c8dae4d1f5b3eb3b0d62d74cde844319bf46620fb"
+    },
+    {
+      "file": "code/support/ntldFitModel.m",
+      "sha256": "b6015b7b3657cb635150a408f346671dc30b61f06a2f11ac7a235d090ab7de99"
+    },
+    {
+      "file": "code/support/ntldJapaneseSummary.m",
+      "sha256": "6925705b6af5066b70b0cc01f42b4a00aab7685629254dea500f6bc3394ac810"
+    },
+    {
+      "file": "code/support/moderatorStats.m",
+      "sha256": "06aaf3991fe3b11dd97218da9e5fe5ea4393631d18022de28c603015dfa7f93b"
+    },
+    {
+      "file": "code/support/transitiveEdges.m",
+      "sha256": "b6362fd2478bd8df9b4a27552c03fccf0550e89e66b64882a35c557206f54a9f"
+    },
+    {
+      "file": "code/support/tracePilot2Bootstrap.m",
+      "sha256": "e2e1364c64bc510d5672d16fe92ecf58439d6c55956fb4c9e495a74501e04a99"
+    },
+    {
+      "file": "code/support/tracePilot2Lines.m",
+      "sha256": "55584d48e2a538a8e4053191bd2b2ee244eb75e317a86d03687b4ec6dc3bcfdd"
+    },
+    {
+      "file": "code/support/fileSHA256.m",
+      "sha256": "6210774daca460583882661a26b2001deeca7fc47289a673d44dbdf9e90541cd"
+    },
+    {
+      "file": "code/support/writeText.m",
+      "sha256": "e086a207f0ba26c1414ebed34207dff5a58d94a050e8625cb022b7c593aad0be"
+    }
+  ],
+  "verification": {
+    "candidateAndDesignMappingPass": true,
+    "structuralMetricRecomputationPass": true,
+    "rawPairReconciliationPass": true,
+    "syntheticValidationPass": true,
+    "syntheticAll64MaximumAbsoluteError": 0,
+    "sealedEvidenceFilesVerified": [
+      108,
+      78
+    ],
+    "sessionConditionMappingVerified": true,
+    "rescueRuntimesBelow120s": [
+      21.2214054,
+      17.5800755
+    ],
+    "frozenPromptsIdentical": true,
+    "codexArgvTimeoutFree": true,
+    "primaryCompletePairs": 30,
+    "primaryPairsPerStage": [
+      15,
+      15
+    ],
+    "primaryJointSuccess": 28,
+    "structuralStandardizationUnchanged": true,
+    "historicalP1180PrimaryMaximumAbsoluteError": 0,
+    "historicalP1200PrimaryMaximumAbsoluteError": 0,
+    "historicalP1200SensitivityMaximumAbsoluteError": 0,
+    "historicalP1200PointCrossoverMaximumAbsoluteError": 4.9960036108132044E-16,
+    "historicalP1210OriginalCrossoverMaximumAbsoluteError": 3.637978807091713E-11,
+    "loocvFitlmMaximumAbsoluteError": 2.5465851649641991E-11,
+    "bootstrapCrossCheck": {
+      "betaMaximumRelativeError": 9.0297908039715935E-12,
+      "crossingMaximumRelativeError": 2.1363160955248524E-11,
+      "summaryMaximumRelativeError": 1.8122297504637858E-14,
+      "validityFlagsIdentical": true
+    },
+    "bootstrapPointwiseGridMaximumAbsoluteError": 2.1827872842550278E-11,
+    "upstreamHashesUnchanged": true,
+    "implementationHashesUnchanged": true,
+    "codeAnalyzerFindings": 0,
+    "acquisitionLaunches": 0
+  },
+  "bootstrapValidity": {
+    "primary": [
+      {
+        "moderator": "incomparability",
+        "model": "primary",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "incomparability",
+        "model": "common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "incomparability",
+        "model": "joint_success",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "incomparability",
+        "model": "joint_common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "primary",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "joint_success",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "joint_common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      }
+    ],
+    "historical": [
+      {
+        "moderator": "incomparability",
+        "model": "primary",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "incomparability",
+        "model": "common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "incomparability",
+        "model": "joint_success",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "incomparability",
+        "model": "joint_common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "primary",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "joint_success",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      },
+      {
+        "moderator": "ntld",
+        "model": "joint_common_support",
+        "valid_fits": 50000,
+        "rank_deficient": 0,
+        "other_invalid": 0
+      }
+    ]
+  },
+  "p1200Discrepancy": {
+    "listedProducts": 24,
+    "evaluated": false,
+    "reason": "L1 adaptation A6: the Level 1 p1200 input node holds only the products p1220 reads and no archive; see the canonical reference outputs",
+    "verificationZerosAreMaximumAbsoluteErrors": true
+  },
+  "products": [
+    ".p1220_stage_owned",
+    "advantage_regions.csv",
+    "analysis_manifest.json",
+    "bootstrap_draws.mat",
+    "bootstrap_summary.json",
+    "code_analyzer.csv",
+    "crossover_estimates.csv",
+    "dag08_rescue_supplement.csv",
+    "executive_summary_ja.md",
+    "failure_aware_classification.csv",
+    "figure1_ntld_regression.png",
+    "figure2_ntld_vs_incomparability.png",
+    "figure3_performance_aware_ntld.png",
+    "implementation_hashes.sha256",
+    "input_hashes.sha256",
+    "legacy_n29/advantage_regions.csv",
+    "legacy_n29/bootstrap_draws.mat",
+    "legacy_n29/bootstrap_summary.json",
+    "legacy_n29/crossover_estimates.csv",
+    "legacy_n29/model_comparison.csv",
+    "legacy_n29/model_results.json",
+    "legacy_n29/prediction_grid.csv",
+    "legacy_n29/stage_summary.csv",
+    "legacy_n29/structural_metric_correlations.csv",
+    "legacy_n29/vif_diagnostics.csv",
+    "model_comparison.csv",
+    "model_results.json",
+    "ntld_linear_extensions.csv",
+    "ntld_structural_details.mat",
+    "ntld_values.csv",
+    "output_hashes.sha256",
+    "prediction_grid.csv",
+    "report.md",
+    "report_ja.md",
+    "smoke_ntld_validation.csv",
+    "stage_summary.csv",
+    "structural_metric_correlations.csv",
+    "vif_diagnostics.csv"
+  ],
+  "outputHashInventory": "output_hashes.sha256",
+  "outputHashInventoryExcludesSelf": true
+}

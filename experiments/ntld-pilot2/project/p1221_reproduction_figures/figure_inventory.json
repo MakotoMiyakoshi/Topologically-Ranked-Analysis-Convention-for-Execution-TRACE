@@ -1,0 +1,86 @@
+{
+  "stage": "p1221_reproduction_figures",
+  "paper": "US Letter landscape, 11 x 8.5 in, 240 dpi, Arial",
+  "fontRule": "At least 10 pt except local annotations (Tag localAnnotation), which are at least 8 pt",
+  "figures": [
+    {
+      "file": "figure1_paired_token_differences.png",
+      "topic": "Paired token differences",
+      "sources": "p1220 failure_aware_classification.csv (raw_delta, original_raw_delta), model_results.json (pairedMean)",
+      "minimumFontPt": 10,
+      "minimumLocalAnnotationFontPt": null,
+      "widthPx": 2640,
+      "heightPx": 2040
+    },
+    {
+      "file": "figure2_incomparability_regression.png",
+      "topic": "Incomparability regression",
+      "sources": "p1220 prediction_grid.csv, legacy_n29/prediction_grid.csv, crossover_estimates.csv, failure_aware_classification.csv",
+      "minimumFontPt": 10,
+      "minimumLocalAnnotationFontPt": null,
+      "widthPx": 2640,
+      "heightPx": 2040
+    },
+    {
+      "file": "figure5_crossover_uncertainty_by_dag_size.png",
+      "topic": "Crossover uncertainty by DAG size",
+      "sources": "p1220 bootstrap_draws.mat (bootCrossing), crossover_estimates.csv",
+      "minimumFontPt": 10,
+      "minimumLocalAnnotationFontPt": null,
+      "widthPx": 2640,
+      "heightPx": 2040
+    },
+    {
+      "file": "figure6_representative_dags_transitive_reduction.png",
+      "topic": "Representative actual experimental DAGs with reachability and NTLD verified after transitive reduction",
+      "sources": "p0100 design.mat (selectedDAGs), selected_features.csv; p1220 failure_aware_classification.csv, ntld_values.csv",
+      "minimumFontPt": 10,
+      "minimumLocalAnnotationFontPt": 8,
+      "widthPx": 2640,
+      "heightPx": 2040
+    }
+  ],
+  "reusedFromP1220": [
+    "figure1_ntld_regression.png (NTLD regression)",
+    "figure2_ntld_vs_incomparability.png (NTLD versus incomparability)"
+  ],
+  "inputs": [
+    {
+      "file": "p0100_design/design.mat",
+      "sha256": "bb9b6da0a5d64aa436f03a0dbd1466ca78436ad462dea0099c022e36f23b7f84"
+    },
+    {
+      "file": "p0100_design/selected_features.csv",
+      "sha256": "b2becdced0d42ad2eb1fe50d4387fc89dc3345a3d241080b71d2aab4babef838"
+    },
+    {
+      "file": "p1220_ntld_structural_analysis/failure_aware_classification.csv",
+      "sha256": "ae15658a5851682593fe4c1406c11138daf2cedca30aa8272eaf657604805a74"
+    },
+    {
+      "file": "p1220_ntld_structural_analysis/ntld_values.csv",
+      "sha256": "7f8377ebd11bca4a825db8411ca2ac1b3a8f6749049c2d3467ea2863e5fcd9f7"
+    },
+    {
+      "file": "p1220_ntld_structural_analysis/prediction_grid.csv",
+      "sha256": "b926df6638e82009a6f5ecd7c5d986d7b22f63d3be002a4909b17e9af8df49bf"
+    },
+    {
+      "file": "p1220_ntld_structural_analysis/legacy_n29/prediction_grid.csv",
+      "sha256": "67942f54e6eaac7dce7b99fcd0e4231d9b2d8b9153d692b03755baeeb8290216"
+    },
+    {
+      "file": "p1220_ntld_structural_analysis/crossover_estimates.csv",
+      "sha256": "8c0387bc2d043c9eb096f9d31c54323edf19b460bf055de91d22ccffc92ff225"
+    },
+    {
+      "file": "p1220_ntld_structural_analysis/bootstrap_draws.mat",
+      "sha256": "c57b0f09cb55a7d1bc6b7e1eeaaa5a2dabc1d8550ca275ddb07eef16dfe9d14d"
+    },
+    {
+      "file": "p1220_ntld_structural_analysis/model_results.json",
+      "sha256": "b124159c93f63361ea9d8279ea77cd21c9fc0716963261368c534cc1eaa24f14"
+    }
+  ],
+  "matlab": "24.2.0.2806996 (R2024b) Update 3"
+}

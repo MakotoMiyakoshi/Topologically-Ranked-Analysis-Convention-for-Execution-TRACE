@@ -1,0 +1,6 @@
+phase,condition,source_id,launch,session_id,raw_input,wall_seconds,exit_status,external_timeout_seconds,strict_success,classification,in_primary_analysis,role,completed_within_120s
+original,TRACE,trial_044,NaN,,75885,37.5062597,0,120,1,success,0,"historical only: its Conventional partner never completed",1
+original,Conventional,trial_043,NaN,,NaN,120.0838576,-1,120,NaN,incomplete_turn,0,"historical only: incomplete turn, no complete token telemetry",0
+rescue,Conventional,rescue_dag08_conventional_300s,130,130,139132,71.3379703,0,300,0,execution_order,0,"excluded: strict failure caused by the CMD/MXC filesystem-access problem",1
+rescue,TRACE,rescue_dag08_trace_300s,131,131,52274,21.2214054,0,300,1,success,1,"PRIMARY: DAG 8 TRACE observation",1
+rescue retest,Conventional,rescue_dag08_conventional_300s_retest132,132,132,51881,17.5800755,0,300,1,success,1,"PRIMARY: DAG 8 Conventional observation",1
