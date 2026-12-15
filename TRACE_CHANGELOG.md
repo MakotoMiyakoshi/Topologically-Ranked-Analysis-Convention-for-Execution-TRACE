@@ -1,3 +1,27 @@
+# Rulebook v1.7.1 → v1.7.2, MATLAB Profile v1.3.1 → v1.3.2 (author-approved clarification of reference benchmarking, adoption baselines, terminology, and canonical pixel QA)
+
+## Adopted
+
+- §0 Terms: defined Non-visualization stage, Declared reference environment, and TRACE adoption record; clarified that stage placement is architectural and based on workload cost, revision frequency, and downstream use rather than mathematical category.
+- D6/E6/O9/M7/M9: standardized the general term `non-visualization stage` where the rule concerns every stage outside the terminal `_vis_` subgraph. Retained `Numerical computation stage` only where that specific stage role is intended.
+- O10: specified the project-level reference-environment record and full-workload wall-clock benchmark. The 10-minute threshold includes fresh process/session startup, parallel-pool initialization, input loading, computation, output writing, and required validation; excludes scheduler queue time and figure rendering. A workload first measured between 8 and 12 minutes requires three independent fresh-session measurements and is routine only if all three finish within 10 minutes. Unknown environment/workload or borderline runtime defaults to an independent expensive-computation stage. Resampling-based empirical distributions remain independent regardless of runtime.
+- O11: standardized TRACE-PIXEL-v1: top-left orientation; 8-bit sRGB; RGB output; alpha compositing on a declared background (default white) in linear-light sRGB; fixed ASCII header; column-major pixel traversal with interleaved RGB channels; SHA-256 over header plus pixel bytes. Vector figures are rasterized at a recorded reference size/resolution. Noncanonical profiles require separate versioning and cannot be compared directly.
+- T1/T2: grandfathering now attaches to a recorded project adoption baseline. Each project records Rulebook version, ISO 8601 timestamp with explicit offset, and source snapshot (Git commit SHA or SHA-256 script manifest). Projects without a reliable contemporaneous v1.7.0/v1.7.1 record establish a non-backdated baseline when first adopting v1.7.2.
+- MATLAB Profile v1.3.2: aligned terminology; specified MATLAB wall-clock benchmark scope and mandatory canonical pixel-hash implementation.
+- README: updated version references and explained reference benchmarking, adoption records, terminal visualization subgraph, and canonical pixel QA.
+
+## Verification and scope
+
+- The current `main` branch was fetched before editing; the update was prepared as a fast-forward commit.
+- Rulebook, MATLAB Profile, Changelog, and README were updated together.
+- Textual consistency, version references, rule anchors, terminology, benchmark scope, and pixel-hash serialization requirements were checked by rereading the committed files.
+- Claude Code reported a p6000-specific test in which two figures were re-exported in two fresh MATLAB sessions: PNG file SHA-256 values differed while decoded pixel content matched between exports and the existing figures. This is an agent-reported, environment-specific test; it is not an independent cross-decoder conformance test of the TRACE-PIXEL-v1 implementation.
+- No MATLAB execution, automated dependency-graph conformance test, cross-platform pixel-hash test, or project adoption-record migration was performed.
+- The manuscript PDF v2.0.0 was not modified; it remains under peer review and may not yet reflect operational amendments in Rulebook v1.7.2.
+- Existing project stages were not renamed, moved, deleted, or rerun as part of this documentation update.
+
+---
+
 # Rulebook v1.7.0 → v1.7.1, MATLAB Profile v1.3.0 → v1.3.1 (author-approved clarification of visualization terminal subgraph, stage placement, and preservation)
 
 ## Adopted

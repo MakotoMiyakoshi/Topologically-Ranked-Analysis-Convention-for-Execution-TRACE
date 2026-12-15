@@ -6,7 +6,7 @@
 
 *The Art of Coding That Spins Ariadne's Thread*
 
-**Manuscript v2.0.0 (under peer review) | Rulebook v1.7.1**
+**Manuscript v2.0.0 (under peer review) | Rulebook v1.7.2**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -34,11 +34,11 @@ For code-only publication, the local `code/` directory serves as the Git working
 
 ## Separate numerical computation, intensive statistics, and visualization/reporting
 
-TRACE v1.7.1 defines stage boundaries by recomputation cost, revision frequency, and downstream use. It separates analytical computation, expensive iterative procedures, and terminal visualization/reporting without classifying stages solely by mathematical operation.
+TRACE v1.7.2 defines stage boundaries by recomputation cost, revision frequency, and downstream use. It separates analytical computation, expensive iterative procedures, and terminal visualization/reporting without classifying stages solely by mathematical operation.
 
 **Numerical computation stages** primarily generate machine-readable numerical products. For MATLAB-native arrays and structures, `.mat` is the preferred canonical format where appropriate. These stages MUST avoid publication-ready figures; diagnostic images remain permitted when needed for numerical validation, QC, or computational diagnostics.
 
-**Independent expensive-computation stages** are ordinary ranked stages for operations whose full workload is costly to rerun or requires substantial iteration. This classification is based on computational cost and downstream use, not whether the operation is signal processing, matrix/tensor computation, or statistics. Permutation, bootstrap, surrogate-distribution, Monte Carlo, and comparable iterative procedures always belong in independent stages, regardless of runtime. Other statistical workloads exceeding 10 minutes on the declared reference environment also belong in independent stages.
+**Independent expensive-computation stages** are ordinary ranked stages for operations whose full workload is costly to rerun or requires substantial iteration. This classification is based on computational cost and downstream use, not whether the operation is signal processing, matrix/tensor computation, or statistics. Permutation, bootstrap, surrogate-distribution, Monte Carlo, and comparable iterative procedures always belong in independent stages, regardless of runtime. Other statistical workloads exceeding 10 minutes on the declared reference environment also belong in independent stages. The reference environment and complete workload must be recorded in project protocol metadata. Timing is full-workload wall-clock time in a fresh process, including startup, pool initialization, input loading, computation, output writing, and validation; queue waiting and figure rendering are excluded. Borderline 8–12-minute measurements require three fresh-session runs and are routine only if all three finish within 10 minutes.
 
 **Visualization/reporting stages** use the reserved `_vis_` prefix immediately after the p-number:
 
@@ -51,7 +51,7 @@ Their output directories use the same basenames. Extensions retain the standard 
 
 Visualization/reporting stages form a **terminal subgraph**: they may read from analytical stages, independent expensive-computation stages, and lower-ranked `_vis_` stages; non-visualization stages MUST NOT read from `_vis_` stages. Multiple `_vis_` stages may feed later `_vis_` stages for integrated reporting.
 
-A visualization-only revision MUST NOT trigger upstream numerical recomputation or rerun unchanged expensive-computation stages. Only the affected `_vis_` stage and its downstream `_vis_` descendants are rerun. Each `_vis_` stage records and verifies SHA-256 hashes of consumed upstream products. Visual QA is product-specific and may be reused when decoded pixels and relevant source hashes are unchanged.
+A visualization-only revision MUST NOT trigger upstream numerical recomputation or rerun unchanged expensive-computation stages. Only the affected `_vis_` stage and its downstream `_vis_` descendants are rerun. Each `_vis_` stage records and verifies SHA-256 hashes of consumed upstream products. Visual QA is product-specific and uses the canonical TRACE-PIXEL-v1 hash: normalized 8-bit sRGB RGB pixels, fixed header, column-major pixel traversal, and SHA-256 over header plus pixel bytes. Alpha is composited onto the declared background (default white). Pixel-identical figures with unchanged source hashes may retain prior QA.
 
 ## The art of p-numbering
 
@@ -71,7 +71,7 @@ The [TRACE Rulebook](TRACE_Rulebook.md) is the compact, language-independent nor
 | [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.3.1 | Additional MATLAB-specific rules |
 | [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.7.1 | Revision history and verification status |
 
-The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. Manuscript v2.0.0 remains under peer review and has not yet been synchronized with the operational amendments introduced in Rulebook v1.7.1; the Rulebook and Changelog are authoritative for these amendments.
+The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. Each project records its Rulebook adoption version, timestamp, and source snapshot in protocol metadata; this establishes the grandfathered stage baseline. Manuscript v2.0.0 remains under peer review and has not yet been synchronized with the operational amendments introduced in Rulebook v1.7.2; the Rulebook and Changelog are authoritative for these amendments.
 
 ## Using TRACE with AI coding agents
 
