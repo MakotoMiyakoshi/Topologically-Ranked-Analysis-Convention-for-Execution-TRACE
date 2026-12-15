@@ -67,9 +67,9 @@ The [TRACE Rulebook](TRACE_Rulebook.md) is the compact, language-independent nor
 
 | Document | Current version | Role |
 |---|---|---|
-| [TRACE Rulebook](TRACE_Rulebook.md) | 1.7.1 | Normative, language-independent specification |
-| [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.3.1 | Additional MATLAB-specific rules |
-| [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.7.1 | Revision history and verification status |
+| [TRACE Rulebook](TRACE_Rulebook.md) | 1.7.2 | Normative, language-independent specification |
+| [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.3.2 | Additional MATLAB-specific rules |
+| [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.7.2 | Revision history and verification status |
 
 The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. Each project records its Rulebook adoption version, timestamp, and source snapshot in protocol metadata; this establishes the grandfathered stage baseline. Manuscript v2.0.0 remains under peer review and has not yet been synchronized with the operational amendments introduced in Rulebook v1.7.2; the Rulebook and Changelog are authoritative for these amendments.
 
