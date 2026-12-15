@@ -28,28 +28,28 @@ Reproducibility alone does not ensure that a researcher can quickly understand a
   <img src="Figure2.png" alt="Comparison of script-level and single-stage ownership" width="760">
 </p>
 
-Each logical analysis stage owns exactly one output directory. A primary script and its optional \`zz\` extension scripts share the same stage and rank. Writes are restricted to that stage's directory; reads from other ranked nodes (input nodes or stages) are permitted only from strictly lower-ranked nodes. Extension scripts are not independent stages.
+Each logical analysis stage owns exactly one output directory. A primary script and its optional `zz` extension scripts share the same stage and rank. Writes are restricted to that stage's directory; reads from other ranked nodes (input nodes or stages) are permitted only from strictly lower-ranked nodes. Extension scripts are not independent stages.
 
-For code-only publication, the local \`code/\` directory serves as the Git working tree, exposing all numbered scripts at the repository root and keeping computational products outside it. Clone such a repository into \`<project>/code/\`. The repository distributing TRACE itself is exempt from the analysis-project layout.
+For code-only publication, the local `code/` directory serves as the Git working tree, exposing all numbered scripts at the repository root and keeping computational products outside it. Clone such a repository into `<project>/code/`. The repository distributing TRACE itself is exempt from the analysis-project layout.
 
 ## Separate numerical computation, intensive statistics, and visualization/reporting
 
 TRACE v1.7.0 makes the boundary between scientific computation and presentation explicit.
 
-**Numerical computation stages** primarily generate machine-readable numerical products. For MATLAB-native arrays and structures, \`.mat\` is the preferred canonical format where appropriate. These stages MUST avoid publication-ready figures; diagnostic images remain permitted when needed for numerical validation, QC, or computational diagnostics.
+**Numerical computation stages** primarily generate machine-readable numerical products. For MATLAB-native arrays and structures, `.mat` is the preferred canonical format where appropriate. These stages MUST avoid publication-ready figures; diagnostic images remain permitted when needed for numerical validation, QC, or computational diagnostics.
 
 **Computationally intensive statistical stages** independently generate results that require substantial repeated computation. Permutation, bootstrap, surrogate-distribution, Monte Carlo, and other substantial resampling/iterative procedures belong in ordinary ranked stages, not in visualization/reporting stages. Their saved distributions and inferential products are reused downstream.
 
-**Visualization/reporting stages** use the reserved \`_vis_\` prefix immediately after the p-number:
+**Visualization/reporting stages** use the reserved `_vis_` prefix immediately after the p-number:
 
-\`\`\`
+```
 p6010_vis_ppcStatistics.m
 p6020_vis_ppcFigures.m
-\`\`\`
+```
 
-Their output directories use the same basenames. A \`_vis_\` stage may contain final figures, routine inferential statistics (ordinary model fitting, contrasts, confidence intervals, p-values, FDR), statistical tables, reports, execution/reporting logs, figure inventories, and visual-QA records.
+Their output directories use the same basenames. A `_vis_` stage may contain final figures, routine inferential statistics (ordinary model fitting, contrasts, confidence intervals, p-values, FDR), statistical tables, reports, execution/reporting logs, figure inventories, and visual-QA records.
 
-A visualization-only revision MUST NOT trigger upstream numerical recomputation or rerun an unchanged computationally intensive statistical stage. Only the affected \`_vis_\` stage and its descendants are rerun. This permits figure and report development without sacrificing expensive numerical results.
+A visualization-only revision MUST NOT trigger upstream numerical recomputation or rerun an unchanged computationally intensive statistical stage. Only the affected `_vis_` stage and its descendants are rerun. This permits figure and report development without sacrificing expensive numerical results.
 
 ## The art of p-numbering
 
@@ -57,7 +57,7 @@ A visualization-only revision MUST NOT trigger upstream numerical recomputation 
   <img src="Figure3.png" alt="The anatomy of a p-number and the Decimal Chunking Principle" width="760">
 </p>
 
-Primary p-numbers encode ranked-node identity and topological rank. Chunking digits support meaningful groups; annotative digits reserve space for semantically affiliated stages; intranodal digits following \`zz\` order scripts within a stage without adding independent rank or output ownership. Generous numbering and carefully placed stage boundaries accommodate later changes and reduce avoidable recomputation.
+Primary p-numbers encode ranked-node identity and topological rank. Chunking digits support meaningful groups; annotative digits reserve space for semantically affiliated stages; intranodal digits following `zz` order scripts within a stage without adding independent rank or output ownership. Generous numbering and carefully placed stage boundaries accommodate later changes and reduce avoidable recomputation.
 
 ## TRACE Rulebook: the normative specification
 
@@ -83,7 +83,7 @@ Suggested instruction for an AI coding agent:
 >
 > Treat MUST and MUST NOT as mandatory requirements, SHOULD as recommendations, and MAY as permissions, as defined by BCP 14. Report violations by rule ID. Do not silently introduce exceptions; ask before making structural decisions not determined by the rules.
 
-For reproducible use of the specification itself, pin the documents to a specific Git commit rather than relying on the evolving \`main\` branch. Agent compliance and MATLAB execution have not yet been empirically validated; see the changelog for the scope of the GNU Octave and Git example tests.
+For reproducible use of the specification itself, pin the documents to a specific Git commit rather than relying on the evolving `main` branch. Agent compliance and MATLAB execution have not yet been empirically validated; see the changelog for the scope of the GNU Octave and Git example tests.
 
 ## Evidence and scope
 
