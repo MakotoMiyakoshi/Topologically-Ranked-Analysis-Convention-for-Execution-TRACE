@@ -6,7 +6,7 @@
 
 *The Art of Coding That Spins Ariadne's Thread*
 
-**Manuscript v2.0.0 (under peer review) | Rulebook v1.7.0**
+**Manuscript v2.0.0 (under peer review) | Rulebook v1.7.1**
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -34,11 +34,11 @@ For code-only publication, the local `code/` directory serves as the Git working
 
 ## Separate numerical computation, intensive statistics, and visualization/reporting
 
-TRACE v1.7.0 makes the boundary between scientific computation and presentation explicit.
+TRACE v1.7.1 defines stage boundaries by recomputation cost, revision frequency, and downstream use. It separates analytical computation, expensive iterative procedures, and terminal visualization/reporting without classifying stages solely by mathematical operation.
 
 **Numerical computation stages** primarily generate machine-readable numerical products. For MATLAB-native arrays and structures, `.mat` is the preferred canonical format where appropriate. These stages MUST avoid publication-ready figures; diagnostic images remain permitted when needed for numerical validation, QC, or computational diagnostics.
 
-**Computationally intensive statistical stages** independently generate results that require substantial repeated computation. Permutation, bootstrap, surrogate-distribution, Monte Carlo, and other substantial resampling/iterative procedures belong in ordinary ranked stages, not in visualization/reporting stages. Their saved distributions and inferential products are reused downstream.
+**Independent expensive-computation stages** are ordinary ranked stages for operations whose full workload is costly to rerun or requires substantial iteration. This classification is based on computational cost and downstream use, not whether the operation is signal processing, matrix/tensor computation, or statistics. Permutation, bootstrap, surrogate-distribution, Monte Carlo, and comparable iterative procedures always belong in independent stages, regardless of runtime. Other statistical workloads exceeding 10 minutes on the declared reference environment also belong in independent stages.
 
 **Visualization/reporting stages** use the reserved `_vis_` prefix immediately after the p-number:
 
@@ -47,9 +47,11 @@ p6010_vis_ppcStatistics.m
 p6020_vis_ppcFigures.m
 ```
 
-Their output directories use the same basenames. A `_vis_` stage may contain final figures, routine inferential statistics (ordinary model fitting, contrasts, confidence intervals, p-values, FDR), statistical tables, reports, execution/reporting logs, figure inventories, and visual-QA records.
+Their output directories use the same basenames. Extensions retain the standard `p<P>zz<X>_<D>` naming form and inherit the `_vis_` stage identity. A `_vis_` stage may contain final figures, routine inferential statistics intended for final reporting (including simple t-tests, model fitting, contrasts, confidence intervals, p-values, and FDR), statistical tables, reports, execution/reporting logs, figure inventories, and visual-QA records. Routine statistics with a complete planned workload of no more than 10 minutes on the declared reference environment SHOULD reside here. Statistical results needed by subsequent non-visualization analysis must instead be generated upstream.
 
-A visualization-only revision MUST NOT trigger upstream numerical recomputation or rerun an unchanged computationally intensive statistical stage. Only the affected `_vis_` stage and its descendants are rerun. This permits figure and report development without sacrificing expensive numerical results.
+Visualization/reporting stages form a **terminal subgraph**: they may read from analytical stages, independent expensive-computation stages, and lower-ranked `_vis_` stages; non-visualization stages MUST NOT read from `_vis_` stages. Multiple `_vis_` stages may feed later `_vis_` stages for integrated reporting.
+
+A visualization-only revision MUST NOT trigger upstream numerical recomputation or rerun unchanged expensive-computation stages. Only the affected `_vis_` stage and its downstream `_vis_` descendants are rerun. Each `_vis_` stage records and verifies SHA-256 hashes of consumed upstream products. Visual QA is product-specific and may be reused when decoded pixels and relevant source hashes are unchanged.
 
 ## The art of p-numbering
 
@@ -65,11 +67,11 @@ The [TRACE Rulebook](TRACE_Rulebook.md) is the compact, language-independent nor
 
 | Document | Current version | Role |
 |---|---|---|
-| [TRACE Rulebook](TRACE_Rulebook.md) | 1.7.0 | Normative, language-independent specification |
-| [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.3.0 | Additional MATLAB-specific rules |
-| [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.7.0 | Revision history and verification status |
+| [TRACE Rulebook](TRACE_Rulebook.md) | 1.7.1 | Normative, language-independent specification |
+| [TRACE MATLAB Profile](TRACE_MATLAB_Profile.md) | 1.3.1 | Additional MATLAB-specific rules |
+| [Changelog](TRACE_CHANGELOG.md) | Through Rulebook 1.7.1 | Revision history and verification status |
 
-The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. Manuscript v2.0.0 remains under peer review and has not yet been synchronized with the operational amendments introduced in Rulebook v1.7.0; the Rulebook and Changelog are authoritative for these amendments.
+The Rulebook takes precedence over the manuscript and README for operational compliance. The paper explains and justifies the convention. The Rulebook operationalizes it. Manuscript v2.0.0 remains under peer review and has not yet been synchronized with the operational amendments introduced in Rulebook v1.7.1; the Rulebook and Changelog are authoritative for these amendments.
 
 ## Using TRACE with AI coding agents
 

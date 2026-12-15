@@ -1,3 +1,29 @@
+# Rulebook v1.7.0 → v1.7.1, MATLAB Profile v1.3.0 → v1.3.1 (author-approved clarification of visualization terminal subgraph, stage placement, and preservation)
+
+## Adopted
+
+- N4: clarified extension naming. A visualization primary uses `p<P>_vis_<D>`; its extensions retain the ordinary N2 form `p<P>zz<X>_<D>` and inherit the stage's visualization identity.
+- D6 (new): visualization/reporting stages form a terminal subgraph. Non-visualization stages MUST NOT read from visualization/reporting stages. Visualization/reporting stages MAY read from lower-ranked visualization/reporting stages and from upstream analytical/expensive-computation stages. Numerical/statistical products needed by later analytical computation must remain outside the terminal visualization subgraph.
+- D7 (new): supporting code SHOULD be partitioned by responsibility. Visualization-only helpers MUST NOT be dependencies of non-visualization stages. Shared helpers remain shared dependencies under E6. Numerical metadata needed for reporting SHOULD be stored in upstream products and read by visualization stages.
+- O9: SHA-256 input preservation checks are now MUST, not SHOULD. A visualization/reporting stage hashes every upstream product it consumes before and after execution and fails if any consumed upstream product changes.
+- O10: clarified that statistical placement is determined by full workload, rerun cost, revision frequency, and downstream use—not by the mathematical category of the operation. Routine final-reporting statistics with a complete workload of no more than 10 minutes on the declared reference environment SHOULD reside in a `_vis_` stage. Statistical results needed by later non-visualization analysis remain in ordinary ranked stages regardless of runtime. Permutation, bootstrap, surrogate, Monte Carlo, and comparable iterative empirical-distribution procedures MUST use independent expensive-computation stages regardless of runtime. Other statistical workloads exceeding 10 minutes MUST be independent; unknown or borderline workloads SHOULD be separated.
+- O11 (new): visual QA is product-specific. Record file SHA-256, decoded pixel-data hash, relevant source hashes, and rendering/decoding environment. Reuse prior inspection only when decoded pixels and relevant source inputs are unchanged; metadata-only byte changes do not require reinspection.
+- E6: terminology and invalidation boundaries now refer to independent expensive-computation stages. Visualization-only changes invalidate only the affected `_vis_` stage and its downstream `_vis_` descendants, not unchanged upstream analytical or expensive-computation stages.
+- G4/G6: stage boundaries are based on recomputation cost, revision frequency, and downstream use, not whether the operation is signal processing, matrix/tensor computation, or statistics. Low-cost t-tests and similar final-reporting statistics may remain with figures in a `_vis_` stage.
+- T1 (new): existing stages, names, ownership arrangements, and dependency edges at adoption of v1.7.0 are grandfathered. No retroactive renaming, restructuring, deletion, or rerun is required. New stages, new visualization functionality, and new dependency edges must follow v1.7.1. Migration remains subject to user authorization and O5.
+- MATLAB Profile v1.3.1: added D6 direction checks, helper separation, mandatory upstream hash verification, and per-image visual-QA fingerprints.
+
+## Verification and scope
+
+- The current `main` branch was fetched before editing; the update was prepared as one fast-forward commit.
+- Rulebook, MATLAB Profile, Changelog, and README were updated together.
+- Textual consistency, version references, rule references, and examples were checked by rereading the committed files.
+- No MATLAB execution, automated dependency-graph conformance test, image pixel-hash implementation test, or project migration was performed.
+- The manuscript PDF v2.0.0 was not modified; it remains under peer review and may not yet reflect operational amendments in Rulebook v1.7.1.
+- Existing projects and stages are grandfathered under T1. No existing stage was renamed, moved, deleted, or rerun as part of this documentation update.
+
+---
+
 # TRACE changelog
 
 # Rulebook v1.6.1 → v1.7.0, MATLAB Profile v1.2.4 → v1.3.0 (author-approved separation of numerical computation, intensive statistics, and visualization/reporting)
