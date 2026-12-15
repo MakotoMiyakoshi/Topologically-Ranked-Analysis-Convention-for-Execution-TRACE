@@ -17,7 +17,7 @@
 
 - The current `main` branch was fetched before editing; the update was prepared as one fast-forward commit.
 - Rulebook, MATLAB Profile, Changelog, and README were updated together.
-- Textual consistency, version references, rule references, and examples were checked by rereading the committed files.
+- The four updated files were fetched again from the committed `main` branch. Version headers, required rule anchors, README cross-references, and the new D6/O9/O10/O11/T1 provisions were checked. This was a targeted textual verification, not a full automated conformance audit.
 - No MATLAB execution, automated dependency-graph conformance test, image pixel-hash implementation test, or project migration was performed.
 - The manuscript PDF v2.0.0 was not modified; it remains under peer review and may not yet reflect operational amendments in Rulebook v1.7.1.
 - Existing projects and stages are grandfathered under T1. No existing stage was renamed, moved, deleted, or rerun as part of this documentation update.
